@@ -5,7 +5,7 @@ def adicionar(tarefa):
     print(f'Tarefa "{tarefa}" adicionada!')
 
 def visualizar():
-    if len(tarefas)<0:
+    if len(tarefas)==0:
         print('Sua lista de tarefas está vazia.')
     else:
         print(f'Suas tarefas: ')
