@@ -20,16 +20,27 @@ def remover(indice):
     except:
         print('Número inválido.')
 
+
+# NOVA FUNCIONALIDADE
+def limpar_tudo():
+    confirmar = input("Tem certeza que deseja apagar TODAS as tarefas? (s/n): ")
+    if confirmar.lower() == 's':
+        tarefas.clear()
+        print("Lista limpa com sucesso!")
+    else:
+        print("Operação cancelada.")
+
 def menu():
     print("\nMenu:")
     print("1. Adicionar tarefa")
     print("2. Visualizar tarefas")
     print("3. Remover tarefa")
-    print("4. Sair")
+    print("4. Limpar toda a lista")   #nova opção
+    print("5. Sair")
 
 while True:
         menu()
-        opcao = input("Escolha uma opção (1-4): ")
+        opcao = input("Escolha uma opção (1-5): ")
         if opcao == "1":
             nova = input("Digite a tarefa: ")
             adicionar(nova)
@@ -41,6 +52,8 @@ while True:
                 num = int(input("Digite o número da tarefa a remover: "))
                 remover(num)
         elif opcao == "4":
+            limpar_tudo()
+        elif opcao == "5":
             print("Saindo do programa...")
             break
         else:
